@@ -8,6 +8,8 @@ tags = ["雑感", "Linux", "KDE", "Gnome", "Hyprland", "Niri", "Noctalia"]
 
 # デスクトップ環境
 
+![Hyprland Tiling](/images/DistroSea/nixos-hyprland.jpg)
+
 [前回](/posts/2026/10/06/linux-for-gamers/)の記事で書いた様に、細かい運用上の差等はあるもののぶっちゃけDistro
 によってできることや出来ないこと自体にはそこまで差がない。
 

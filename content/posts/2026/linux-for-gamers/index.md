@@ -8,10 +8,10 @@ tags = ["雑感", "Linux", "Fedora Linux", "Bazzite", "Nobara Linux", "Arch Linu
 
 # Windows離れ？
 
+![Fedora KDE](/images/DistroSea/fedora44-kde.jpg)
+
 色々な情勢もあり、特に海外？でWindowsから離れてLinuxを使おうというゲーマーが増えてるので、なんとなく個人的に色々
 調べたり触ったり使ったりしてきた経験上のゲーマーにおすすめのLinuxディストロを絞って紹介しようかと思う。
-
-![Fedora KDE](/images/DistroSea/fedora44-kde.jpg)
 
 結論から言ってしまうと
 
