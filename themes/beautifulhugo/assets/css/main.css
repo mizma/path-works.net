@@ -143,6 +143,7 @@ img {
   display: block;
   margin: auto;
   max-width: 100%;
+  height: auto;
 }
 
 img::-moz-selection {
@@ -1127,6 +1128,7 @@ footer div.disclaimer {
 
 .blog-post img {
   max-width: 100%;
+  height: auto;
 }
 
 .blog-post .caption {
