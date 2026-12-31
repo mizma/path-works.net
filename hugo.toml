@@ -72,13 +72,13 @@ section = ["HTML", "RSS"]
 # ---- Navigation menu (Pelican MENUITEMS + pages-on-menu + Archives/Tags links + blogroll) ----
 [[menu.main]]
 identifier = "browse"
-name = "文章"
+name = "Browse"
 weight = 1
 
 [[menu.main]]
 parent = "browse"
 identifier = "posts"
-name = "所有文章"
+name = "Posts"
 url = "/posts/"
 weight = 1
 
