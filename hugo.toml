@@ -6,6 +6,11 @@ title = "path-works.net"
 locale = "ja"
 defaultContentLanguage = "ja"
 
+# Word counts and reading time follow CJK rules (each CJK char counts as one
+# word, ~500 words/minute), otherwise Japanese prose is counted as a handful of
+# space-separated tokens. Overridable per post with isCJKLanguage in front matter.
+hasCJKLanguage = true
+
 # Build timezone (was Pelican TIMEZONE = "Asia/Tokyo"); makes date parsing
 # deterministic regardless of the machine/CI timezone (front-matter dates have no offset).
 timezone = "Asia/Tokyo"
@@ -38,7 +43,9 @@ section = ["HTML", "RSS"]
 [params]
   mainSections = ["posts"]
   # Pelican DATE_FORMATS["ja"] = "%Y年%m月%d日 (%a)"
-  dateFormat = "2006年01月02日 (ddd)"
+  # Hugo formats dates with Go's reference-time layout (Mon Jan 2 15:04:05 MST 2006)
+  # and localizes month/weekday names for `locale`, so "Monday" renders as 土曜日 etc.
+  dateFormat = "2006年01月02日 (Monday)"
   description = "path-works.net"
 
   # Pelican GitHub corner (github.html + GITHUB_URL) -> Beautiful Hugo source view.
