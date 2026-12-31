@@ -1,0 +1,10 @@
+{{- /* glightbox lightbox for all site images (ported from the Pelican theme).
+       glightbox.min.js defines the GLightbox global; lightbox.js wraps every
+       <img> inside <article> with <a class="glightbox"> and initialises it.
+       Loaded after the theme's own JS, so ordering (glightbox then lightbox) is preserved. */ -}}
+{{- with (resources.Get "js/glightbox.min.js") }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- with (resources.Get "js/lightbox.js") }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{- end }}

@@ -1,91 +1,30 @@
-PY?=
-PELICAN?=pelican
-PELICANOPTS=
+# Makefile for the path-works.net Hugo site.
+# Deployment to GitHub Pages runs in CI (.github/workflows/hugo.yaml); this file
+# is for building and previewing locally.
 
-BASEDIR=$(CURDIR)
-INPUTDIR=$(BASEDIR)/content
-OUTPUTDIR=$(BASEDIR)/output/
-CONFFILE=$(BASEDIR)/pelicanconf.py
-PUBLISHCONF=$(BASEDIR)/publishconf.py
-
-FTP_HOST=ftp.lolipop.jp
-FTP_USER=lolipop.jp-dp11001404
-FTP_TARGET_DIR=/www/
-
-
-DEBUG ?= 0
-ifeq ($(DEBUG), 1)
-	PELICANOPTS += -D
-endif
-
-RELATIVE ?= 0
-ifeq ($(RELATIVE), 1)
-	PELICANOPTS += --relative-urls
-endif
-
-SERVER ?= "0.0.0.0"
-
+HUGO ?= hugo
+BUILDFLAGS ?= --gc --minify
 PORT ?= 8087
-ifneq ($(PORT), 0)
-	PELICANOPTS += -p $(PORT)
-endif
 
+# Build the site into ./public.
+build:
+	"$(HUGO)" build $(BUILDFLAGS)
 
-help:
-	@echo 'Makefile for a pelican Web site                                           '
-	@echo '                                                                          '
-	@echo 'Usage:                                                                    '
-	@echo '   make html                           (re)generate the web site          '
-	@echo '   make clean                          remove the generated files         '
-	@echo '   make regenerate                     regenerate files upon modification '
-	@echo '   make publish                        generate using production settings '
-	@echo '   make serve [PORT=8000]              serve site at http://localhost:8000'
-	@echo '   make serve-global [SERVER=0.0.0.0]  serve (as root) to $(SERVER):80    '
-	@echo '   make devserver [PORT=8000]          serve and regenerate together      '
-	@echo '   make devserver-global               regenerate and serve on 0.0.0.0    '
-	@echo '   make ftp_upload                     upload the web site via FTP        '
-	@echo '                                                                          '
-	@echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
-	@echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
-	@echo '                                                                          '
+# Local test: build + serve with live reload on http://localhost:8087.
+serve:
+	"$(HUGO)" server --port $(PORT) $(BUILDFLAGS)
 
-html:
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
-
-watch:
-	watchexec -w content -w theme -w extensions -w pelicanconf.py -w publishconf.py -- make html
+# Faster preview (serve without writing files to disk).
+preview:
+	"$(HUGO)" server --port $(PORT) --noBuildLock
 
 clean:
-	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
+	[ ! -d public ] || rm -rf public
+	[ ! -d resources ] || rm -rf resources
+	[ ! -f .hugo_build.lock ] || rm -f .hugo_build.lock
 
-regenerate:
-	"$(PELICAN)" -r "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+# Deploy is handled by the GitHub Pages Action; just push to main.
+deploy:
+	@echo "Deploy runs in CI: git commit && git push -u origin main triggers .github/workflows/hugo.yaml"
 
-serve: html
-	"$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
-
-serve-global:
-	"$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b $(SERVER)
-
-devserver:
-	"$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
-
-devserver-global:
-	"$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b 0.0.0.0
-
-publish:
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(PUBLISHCONF)" $(PELICANOPTS)
-
-ftp_upload: publish
-	@tmp=$$(mktemp); \
-	trap 'rm -f "$$tmp"' EXIT; \
-	{ \
-		echo "open ftp://$(FTP_HOST)"; \
-		printf 'user %s %s\n' "$(FTP_USER)" "$$(secret-tool lookup service lftp host $(FTP_HOST) user $(FTP_USER))"; \
-		printf 'mirror -R %s %s\n' "$(OUTPUTDIR)" "$(FTP_TARGET_DIR)"; \
-		echo "quit"; \
-	} > "$$tmp"; \
-	lftp -f "$$tmp"
-
-
-.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish ftp_upload
+.PHONY: build serve preview clean deploy

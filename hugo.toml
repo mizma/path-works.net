@@ -1,0 +1,145 @@
+# Hugo site configuration - path-works.net
+# Converted from Pelican (pelicanconf.py + publishconf.py).
+
+baseurl = "https://www.path-works.net/"
+title = "path-works.net"
+locale = "ja"
+defaultContentLanguage = "ja"
+
+# Build timezone (was Pelican TIMEZONE = "Asia/Tokyo"); makes date parsing
+# deterministic regardless of the machine/CI timezone (front-matter dates have no offset).
+timezone = "Asia/Tokyo"
+
+# The Beautiful Hugo theme is vendored under themes/beautifulhugo (fetched from
+# the master branch). Set theme below; no Hugo-module/network dependency.
+theme = "beautifulhugo"
+
+# Image cache location (pairs with the CI --cacheDir flag).
+[caches]
+[caches.images]
+dir = ':cacheDir/images'
+
+# ---- Taxonomies (Pelican categories/tags) ----
+[taxonomies]
+category = "categories"
+tag = "tags"
+
+# ---- URL structure (preserve Pelican posts/<year>/<month>/<day>/<slug>/) ----
+# Hugo uses a numeric month here (Pelican used a localized month token).
+# [permalinks] applies the dated pattern to regular pages under content/posts/.
+[permalinks]
+posts = "/posts/:year/:month/:day/:slug"
+
+# Hugo emits RSS for home + each taxonomy section.
+[outputs]
+home = ["HTML", "RSS"]
+section = ["HTML", "RSS"]
+
+[params]
+  mainSections = ["posts"]
+  # Pelican DATE_FORMATS["ja"] = "%Y年%m月%d日 (%a)"
+  dateFormat = "2006年01月02日 (ddd)"
+  description = "path-works.net"
+
+  # Pelican GitHub corner (github.html + GITHUB_URL) -> Beautiful Hugo source view.
+  # Disabled: the per-file "view source" link needs the repo's default branch and the
+  # Hugo content paths, which risks a broken link. GitHub presence is kept via the
+  # github.com/mizma social link in the footer instead.
+  showSource = false
+
+  # Pelican showed the full article + a "read more"; keep reading meta like the theme default.
+  rss = true
+  readingTime = true
+  wordCount = true
+
+  # Let the theme's image helper resolve page-bundle images to absolute, dated
+  # URLs (so relative Markdown image refs resolve correctly on dated perm URLs).
+  imageProcessing = true
+
+# ---- Social links (Pelican SOCIAL) mapped to Beautiful Hugo's icon registry ----
+# Pelican: github, twitter, bluesky, Pixiv.  Pixiv has no brand in the registry,
+# so it is added as a custom entry using the vendored Font Awesome 7 brand glyph.
+[params.author]
+  github = "mizma"
+  twitter = "mizma"
+  bluesky = "mizma.bsky.social"
+
+[[params.author.custom]]
+  href = "https://www.pixiv.net/users/30348"
+  title = "Pixiv"
+  icon = "fab fa-pixiv"
+
+# ---- Navigation menu (Pelican MENUITEMS + pages-on-menu + Archives/Tags links + blogroll) ----
+[[menu.main]]
+identifier = "browse"
+name = "文章"
+weight = 1
+
+[[menu.main]]
+parent = "browse"
+identifier = "posts"
+name = "所有文章"
+url = "/posts/"
+weight = 1
+
+[[menu.main]]
+parent = "browse"
+identifier = "tags"
+name = "Tag"
+url = "/tags/"
+weight = 2
+
+[[menu.main]]
+parent = "browse"
+identifier = "categories"
+name = "Category"
+url = "/categories/"
+weight = 3
+
+[[menu.main]]
+identifier = "about"
+name = "About"
+url = "/pages/about/"
+weight = 2
+
+[[menu.main]]
+identifier = "projects"
+name = "Projects"
+url = "/pages/projects/"
+weight = 3
+
+# Pelican LINKS (blogroll, "Links" widget) -> nav submenu
+[[menu.main]]
+identifier = "links"
+name = "Links"
+weight = 4
+
+[[menu.main]]
+parent = "links"
+name = "GP2040-CE"
+url = "https://github.com/OpenStickCommunity/GP2040-CE"
+weight = 1
+
+[[menu.main]]
+parent = "links"
+name = "ergoSHIFT"
+url = "https://github.com/mizma/ergoSHIFT"
+weight = 2
+
+[[menu.main]]
+parent = "links"
+name = "slimDASH"
+url = "https://github.com/mizma/SlimDash"
+weight = 3
+
+[[menu.main]]
+parent = "links"
+name = "mzm_kicad"
+url = "https://github.com/mizma/mzm_kicad"
+weight = 4
+
+[[menu.main]]
+parent = "links"
+name = "ani2xcurtk"
+url = "https://github.com/mizma/ani2xcurtk"
+weight = 5
