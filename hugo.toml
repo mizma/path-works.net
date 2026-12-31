@@ -56,6 +56,32 @@ section = ["HTML", "RSS"]
   # URLs (so relative Markdown image refs resolve correctly on dated perm URLs).
   imageProcessing = true
 
+  # Serve the theme's KaTeX CSS + fonts, Font Awesome CSS + webfonts and the
+  # Lora/Open Sans web fonts from themes/beautifulhugo/static/ instead of the
+  # Google Fonts / jsdelivr / use.fontawesome CDNs.
+  selfHosted = true
+
+  # Site icon (themes/beautifulhugo/static/img/ was pruned; the icon now lives
+  # in this project's static/).
+  favicon = "/favicon.ico"
+
+# ---- Japanese line breaks (replaces the Pelican japanese_linebreaks extension) ----
+# Prose in content/**/*.md is wrapped at ~110 display columns (CJK = 2) for
+# readability in the source. Goldmark's CJK extension then drops a soft line
+# break instead of rendering it as a space, so the generated HTML keeps the old
+# Pelican output (wrapped lines joined with no space). Tables, lists, blockquotes
+# and fenced code are handled by the parser itself, no preprocessing script
+# needed. css3draft also drops a break between a wide character and an ASCII
+# word ("simple" would insert a space there), matching the old preprocessor.
+# Requires Hugo >= v0.119.0 (style option; the extension itself is v0.118.0).
+[markup]
+[markup.goldmark]
+[markup.goldmark.extensions]
+[markup.goldmark.extensions.cjk]
+enable = true
+eastAsianLineBreaks = true
+eastAsianLineBreaksStyle = "css3draft"
+
 # ---- Social links (Pelican SOCIAL) mapped to Beautiful Hugo's icon registry ----
 # Pelican: github, twitter, bluesky, Pixiv.  Pixiv has no brand in the registry,
 # so it is added as a custom entry using the vendored Font Awesome 7 brand glyph.
