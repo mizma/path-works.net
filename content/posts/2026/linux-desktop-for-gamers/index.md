@@ -116,6 +116,9 @@ KDEと並ぶ老舗のLinuxデスクトップ環境。1999年から存在して�
 
 #### [Hyprland](https://hypr.land)
 
+> [Hyprland](https://hypr.land/) + [Noctalia](https://noctalia.dev)
+![Hyprland Tiling](/images/DistroSea/nixos-hyprland.jpg)
+
 最新環境で動く人気のタイリングウィンドウマネージャの一つ。タイリングウィンドウマネージャは他にもたくさんあるが、
 最新のWaylandというGPUを使ったGUI環境のベースに対応したものがまだ少なく、その中で人気の一つ（もう一つはSway）。
 
@@ -140,11 +143,11 @@ KDEと並ぶ老舗のLinuxデスクトップ環境。1999年から存在して�
 るのがお勧めになる。以下、私が過去使っていた物等。
 
 * シェル
-    * [Noctalia](https://noctalia.dev/): 私も今使っているシェル。HyprlandだけでなくNiri等いくつものウィンドウマネージャに対応
-    * [Dank Material Shell](https://danklinux.com/docs/dankmaterialshell/installation): 同じようなシェル。
+  * [Noctalia](https://noctalia.dev/): 私も今使っているシェル。HyprlandだけでなくNiri等いくつものウィンドウマネージャに対応
+  * [Dank Material Shell](https://danklinux.com/docs/dankmaterialshell/installation): 同じようなシェル。
 * Dotfiles
-    * [end_4/illogical impulse](https://github.com/end-4/dots-hyprland): インストーラ＋設定ファイル群。Hyprland専用
-    * [ML4W](https://www.ml4w.com/): My Linux 4 Workというインストーラ＋設定ファイル群
+  * [end_4/illogical impulse](https://github.com/end-4/dots-hyprland): インストーラ＋設定ファイル群。Hyprland専用
+  * [ML4W](https://www.ml4w.com/): My Linux 4 Workというインストーラ＋設定ファイル群
 
 他にもこういったシェルを開発するためのフレームワークである [Quickshell](https://quickshell.org/)のサイトにはQuickshell
 ベースのシェルや設定ファイルのサンプルとインストール方法へのリンク等があるので、デモ動画等を見て気になるものが
